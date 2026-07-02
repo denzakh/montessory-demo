@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { SleepTrackerDisc } from './SleepTrackerDisc';
-import { formatTime, parseTime, timeToDeg, type TimeValue } from './timeScale';
+import {
+    formatTime,
+    getScaleMinuteBounds,
+    minutesToTime,
+    timeToDeg,
+    timeToScaleMinutes,
+    type TimeValue,
+} from './timeScale';
 import './SleepTracker.css';
 
 const scaleStartTime: TimeValue = { hours: 7, minutes: 0 };
@@ -70,6 +77,12 @@ const ControlTime = ({
     scaleEndDeg,
     onChange,
 }: ControlTimeProps) => {
+    const { min, max } = getScaleMinuteBounds(scaleStartTime, scaleEndTime);
+    const timeMinutes = timeToScaleMinutes(
+        value,
+        scaleStartTime,
+        scaleEndTime,
+    );
     const angleDeg = timeToDeg(
         value,
         scaleStartTime,
@@ -87,12 +100,15 @@ const ControlTime = ({
                 </span>
             </span>
             <input
-                className='rounded-md border border-slate-300 px-3 py-2 font-mono text-slate-950 outline-none focus:border-sky-500'
-                type='time'
-                min={formatTime(scaleStartTime)}
-                max={formatTime(scaleEndTime)}
-                value={formatTime(value)}
-                onChange={(event) => onChange(parseTime(event.target.value))}
+                className='w-full accent-sky-500'
+                type='range'
+                min={min}
+                max={max}
+                step={5}
+                value={timeMinutes}
+                onChange={(event) =>
+                    onChange(minutesToTime(Number(event.target.value)))
+                }
             />
         </label>
     );

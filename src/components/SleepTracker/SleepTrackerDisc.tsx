@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type FC } from 'react';
 import { DnBox } from './DnBox';
-import { formatTime, timeToDeg, type TimeValue } from './timeScale';
+import { formatTime, type TimeValue } from './timeScale';
 import { TimePoint } from './TimePoint';
 
 type SleepTrackerDiscProps = {
