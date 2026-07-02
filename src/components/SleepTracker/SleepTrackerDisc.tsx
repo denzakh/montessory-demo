@@ -36,7 +36,7 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                 cutboxRef.current.getBoundingClientRect();
             setCutboxHeight(renderedHeight);
         }
-    }, []);
+    }, [scaleWidth, cutboxStartHeight]);
 
     const radius = containerWidth / 2 - scaleWidth / 2; // Средний радиус линии
 
@@ -79,8 +79,8 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                             backgroundColor: bgColor,
                         }}
                     >
-                        <DnBox type='l'></DnBox>
-                        <DnBox type='r'></DnBox>
+                        <DnBox type='l' dnBoxSize={dnBoxSize}></DnBox>
+                        <DnBox type='r' dnBoxSize={dnBoxSize}></DnBox>
                         <div
                             className='absolute left-0 right-0'
                             style={{

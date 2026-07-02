@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 
 type DnBoxprops = {
     children?: ReactNode;
@@ -22,7 +22,6 @@ export const DnBox: FC<DnBoxprops> = ({
                 top: `-${dnBoxSize / 2}px`,
             }}
         >
-            <div className='w-[1px] h-[1px] bg-red-700'></div>
             {children}
         </div>
     );
