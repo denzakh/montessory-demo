@@ -1,13 +1,14 @@
 import { useLayoutEffect, useRef, useState, type FC } from 'react';
 import { DnBox } from './DnBox';
+import { formatTime, type TimeValue } from './timeScale';
 
 type SleepTrackerDiscProps = {
     scaleWidth?: number;
     cutboxStartHeight?: string;
     bgColor?: string;
     rotate?: number;
-    scaleStartTime?: number;
-    scaleEndTime?: number;
+    scaleStartTime?: TimeValue;
+    scaleEndTime?: TimeValue;
 };
 
 export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
@@ -15,8 +16,8 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
     cutboxStartHeight = '10%',
     bgColor = '#ffffff',
     rotate = 150,
-    scaleStartTime = 6,
-    scaleEndTime = 22,
+    scaleStartTime = { hours: 6, minutes: 0 },
+    scaleEndTime = { hours: 22, minutes: 0 },
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [containerWidth, setContainerWidth] = useState<number>(0);
@@ -86,7 +87,7 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                         <DnBox
                             type='l'
                             dnBoxSize={dnBoxSize}
-                            time={scaleStartTime}
+                            timeLabel={formatTime(scaleStartTime)}
                             isActive
                         >
                             <img src='/img/sun.svg' alt='' />
@@ -94,7 +95,7 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                         <DnBox
                             type='r'
                             dnBoxSize={dnBoxSize}
-                            time={scaleEndTime}
+                            timeLabel={formatTime(scaleEndTime)}
                         >
                             <img src='/img/moon.svg' alt='' />
                         </DnBox>

@@ -5,7 +5,7 @@ type DnBoxprops = {
     type?: 'l' | 'r';
     dnBoxSize?: number;
     isActive?: boolean;
-    time?: number;
+    timeLabel?: string;
 };
 
 export const DnBox: FC<DnBoxprops> = ({
@@ -13,7 +13,7 @@ export const DnBox: FC<DnBoxprops> = ({
     type = 'l',
     dnBoxSize = 60,
     isActive = false,
-    time,
+    timeLabel,
 }) => {
     return (
         <div
@@ -31,9 +31,9 @@ export const DnBox: FC<DnBoxprops> = ({
         >
             {children}
             <div className='absolute bottom-[-25px] left-0 w-full text-center'>
-                {time !== undefined && (
+                {timeLabel !== undefined && (
                     <span className='text-xs font-bold opacity-70'>
-                        {time}:00
+                        {timeLabel}
                     </span>
                 )}
             </div>

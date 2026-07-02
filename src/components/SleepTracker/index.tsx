@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { SleepTrackerDisc } from './SleepTrackerDisc';
+import {
+    formatTime,
+    parseTime,
+    timeToDeg,
+    type TimeValue,
+} from './timeScale';
 import './SleepTracker.css';
 
-const scaleStartTime = 7;
-const scaleEndTime = 21;
+const scaleStartTime: TimeValue = { hours: 7, minutes: 0 };
+const scaleEndTime: TimeValue = { hours: 21, minutes: 0 };
 const scaleStartDeg = 27;
 const scaleEndDeg = 332;
 
@@ -48,10 +54,67 @@ const ControlSlider = ({
     );
 };
 
+type ControlTimeProps = {
+    label: string;
+    value: TimeValue;
+    scaleStartTime: TimeValue;
+    scaleEndTime: TimeValue;
+    scaleStartDeg: number;
+    scaleEndDeg: number;
+    onChange: (value: TimeValue) => void;
+};
+
+const ControlTime = ({
+    label,
+    value,
+    scaleStartTime,
+    scaleEndTime,
+    scaleStartDeg,
+    scaleEndDeg,
+    onChange,
+}: ControlTimeProps) => {
+    const angleDeg = timeToDeg(
+        value,
+        scaleStartTime,
+        scaleEndTime,
+        scaleStartDeg,
+        scaleEndDeg,
+    );
+
+    return (
+        <label className='flex flex-col gap-2 text-left text-sm text-slate-700'>
+            <span className='flex items-center justify-between gap-4'>
+                <span>{label}</span>
+                <span className='font-mono text-slate-950'>
+                    {formatTime(value)} / {angleDeg.toFixed(1)}deg
+                </span>
+            </span>
+            <input
+                className='rounded-md border border-slate-300 px-3 py-2 font-mono text-slate-950 outline-none focus:border-sky-500'
+                type='time'
+                min={formatTime(scaleStartTime)}
+                max={formatTime(scaleEndTime)}
+                value={formatTime(value)}
+                onChange={(event) => onChange(parseTime(event.target.value))}
+            />
+        </label>
+    );
+};
+
 export const SleepTracker = () => {
     const [scaleWidth, setScaleWidth] = useState(40);
     const [cutboxStartHeight, setCutboxStartHeight] = useState(10);
-    const [rotate, setRotate] = useState(150);
+    const [selectedTime, setSelectedTime] = useState<TimeValue>({
+        hours: 12,
+        minutes: 0,
+    });
+    const rotate = timeToDeg(
+        selectedTime,
+        scaleStartTime,
+        scaleEndTime,
+        scaleStartDeg,
+        scaleEndDeg,
+    );
 
     return (
         <div className='flex flex-col gap-6'>
@@ -79,13 +142,14 @@ export const SleepTracker = () => {
                     unit='%'
                     onChange={setCutboxStartHeight}
                 />
-                <ControlSlider
-                    label='rotate'
-                    value={rotate}
-                    min={0}
-                    max={360}
-                    unit='deg'
-                    onChange={setRotate}
+                <ControlTime
+                    label='time'
+                    value={selectedTime}
+                    scaleStartTime={scaleStartTime}
+                    scaleEndTime={scaleEndTime}
+                    scaleStartDeg={scaleStartDeg}
+                    scaleEndDeg={scaleEndDeg}
+                    onChange={setSelectedTime}
                 />
             </div>
         </div>
