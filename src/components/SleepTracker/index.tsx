@@ -1,17 +1,14 @@
 import { useState } from 'react';
 import { SleepTrackerDisc } from './SleepTrackerDisc';
-import {
-    formatTime,
-    parseTime,
-    timeToDeg,
-    type TimeValue,
-} from './timeScale';
+import { formatTime, parseTime, timeToDeg, type TimeValue } from './timeScale';
 import './SleepTracker.css';
 
 const scaleStartTime: TimeValue = { hours: 7, minutes: 0 };
 const scaleEndTime: TimeValue = { hours: 21, minutes: 0 };
 const scaleStartDeg = 27;
 const scaleEndDeg = 332;
+
+const timePointDegList = [140, 270];
 
 type ControlSliderProps = {
     label: string;
@@ -125,6 +122,7 @@ export const SleepTracker = () => {
                 rotate={rotate}
                 scaleStartTime={scaleStartTime}
                 scaleEndTime={scaleEndTime}
+                timePointDegList={timePointDegList}
             />
             <div className='grid gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm'>
                 <ControlSlider

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type FC } from 'react';
 import { DnBox } from './DnBox';
-import { formatTime, type TimeValue } from './timeScale';
+import { formatTime, timeToDeg, type TimeValue } from './timeScale';
+import { TimePoint } from './TimePoint';
 
 type SleepTrackerDiscProps = {
     scaleWidth?: number;
@@ -9,6 +10,7 @@ type SleepTrackerDiscProps = {
     rotate?: number;
     scaleStartTime?: TimeValue;
     scaleEndTime?: TimeValue;
+    timePointDegList?: number[];
 };
 
 export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
@@ -18,6 +20,7 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
     rotate = 150,
     scaleStartTime = { hours: 6, minutes: 0 },
     scaleEndTime = { hours: 22, minutes: 0 },
+    timePointDegList = [],
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [containerWidth, setContainerWidth] = useState<number>(0);
@@ -70,6 +73,23 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                 }}
             ></div>
             <div
+                className='absolute top-[50%] left-0 z-3 w-[50%]'
+                style={{
+                    transform: `rotate(-90deg)`,
+                    transformOrigin: 'right center',
+                }}
+            >
+                {timePointDegList.map((timePointDeg, index) => {
+                    return (
+                        <TimePoint
+                            rotate={timePointDeg}
+                            scaleWidth={scaleWidth}
+                            key={index}
+                        />
+                    );
+                })}
+            </div>
+            <div
                 className='absolute bottom-0 left-0 w-full z-1'
                 ref={cutboxRef}
                 style={{
@@ -111,7 +131,9 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                 </div>
             </div>
             <div
-                className='relative w-full aspect-square rounded-full bg-white rounded-full flex items-center justify-center p-10'
+                className='relative w-full aspect-square
+                rounded-full bg-white rounded-full
+                flex items-center justify-center p-10'
                 style={{
                     backgroundColor: bgColor,
                 }}
