@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { SleepTrackerDisc } from './SleepTrackerDisc';
 import './SleepTracker.css';
 
+const scaleStartTime = 7;
+const scaleEndTime = 21;
+const scaleStartDeg = 27;
+const scaleEndDeg = 332;
+
 type ControlSliderProps = {
     label: string;
     value: number;
@@ -11,9 +16,6 @@ type ControlSliderProps = {
     unit?: string;
     onChange: (value: number) => void;
 };
-
-// start 27deg
-// end 332deg
 
 const ControlSlider = ({
     label,
@@ -58,6 +60,8 @@ export const SleepTracker = () => {
                 cutboxStartHeight={`${cutboxStartHeight}%`}
                 bgColor={'#ffffff'}
                 rotate={rotate}
+                scaleStartTime={scaleStartTime}
+                scaleEndTime={scaleEndTime}
             />
             <div className='grid gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm'>
                 <ControlSlider

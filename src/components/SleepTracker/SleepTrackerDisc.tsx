@@ -6,6 +6,8 @@ type SleepTrackerDiscProps = {
     cutboxStartHeight?: string;
     bgColor?: string;
     rotate?: number;
+    scaleStartTime?: number;
+    scaleEndTime?: number;
 };
 
 export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
@@ -13,6 +15,8 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
     cutboxStartHeight = '10%',
     bgColor = '#ffffff',
     rotate = 150,
+    scaleStartTime = 6,
+    scaleEndTime = 22,
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [containerWidth, setContainerWidth] = useState<number>(0);
@@ -79,10 +83,19 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                             backgroundColor: bgColor,
                         }}
                     >
-                        <DnBox type='l' dnBoxSize={dnBoxSize} isActive>
+                        <DnBox
+                            type='l'
+                            dnBoxSize={dnBoxSize}
+                            time={scaleStartTime}
+                            isActive
+                        >
                             <img src='/img/sun.svg' alt='' />
                         </DnBox>
-                        <DnBox type='r' dnBoxSize={dnBoxSize}>
+                        <DnBox
+                            type='r'
+                            dnBoxSize={dnBoxSize}
+                            time={scaleEndTime}
+                        >
                             <img src='/img/moon.svg' alt='' />
                         </DnBox>
                         <div
