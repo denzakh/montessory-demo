@@ -79,8 +79,12 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                             backgroundColor: bgColor,
                         }}
                     >
-                        <DnBox type='l' dnBoxSize={dnBoxSize}></DnBox>
-                        <DnBox type='r' dnBoxSize={dnBoxSize}></DnBox>
+                        <DnBox type='l' dnBoxSize={dnBoxSize} isActive>
+                            <img src='/img/sun.svg' alt='' />
+                        </DnBox>
+                        <DnBox type='r' dnBoxSize={dnBoxSize}>
+                            <img src='/img/moon.svg' alt='' />
+                        </DnBox>
                         <div
                             className='absolute left-0 right-0'
                             style={{
@@ -98,10 +102,8 @@ export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
                     backgroundColor: bgColor,
                 }}
             >
-                containerWidth: {containerWidth}, <br />
-                radius: {radius}, <br />
-                cutboxHeight: {cutboxHeight}, <br />
-                ndLineWidth: {ndLineWidth},
+                containerWidth: {containerWidth}px, <br />
+                cutboxHeight: {cutboxHeight}px,
             </div>
         </div>
     );

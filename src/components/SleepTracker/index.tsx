@@ -12,6 +12,9 @@ type ControlSliderProps = {
     onChange: (value: number) => void;
 };
 
+// start 27deg
+// end 332deg
+
 const ControlSlider = ({
     label,
     value,

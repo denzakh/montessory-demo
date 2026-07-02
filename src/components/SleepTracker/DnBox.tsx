@@ -4,22 +4,27 @@ type DnBoxprops = {
     children?: ReactNode;
     type?: 'l' | 'r';
     dnBoxSize?: number;
+    isActive?: boolean;
 };
 
 export const DnBox: FC<DnBoxprops> = ({
     children,
     type = 'l',
     dnBoxSize = 60,
+    isActive = false,
 }) => {
     return (
         <div
-            className='absolute rounded-full aspect-square flex items-center justify-center bg-slate-300 z-2 opacity-50'
+            className='absolute rounded-full aspect-square flex
+            items-center justify-center bg-white z-2 border-2 border-[#3A608F]'
             style={{
                 width: `${dnBoxSize}px`,
                 height: `${dnBoxSize}px`,
                 left: type === 'l' ? `-${dnBoxSize / 2}px` : 'auto',
                 right: type === 'r' ? `-${dnBoxSize / 2}px` : 'auto',
                 top: `-${dnBoxSize / 2}px`,
+                borderColor: isActive ? '#3A608F' : '#67548e',
+                borderStyle: isActive ? 'solid' : 'dashed',
             }}
         >
             {children}
