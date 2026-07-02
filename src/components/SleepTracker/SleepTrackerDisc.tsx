@@ -1,44 +1,24 @@
 import { useLayoutEffect, useRef, useState, type FC } from 'react';
+import { DnBox } from './DnBox';
 
-const cutboxStartHeight = '10%';
-const scaleWidth = 40;
-const dnBoxSize = scaleWidth + scaleWidth * 0.5;
-
-const bgColor = '#e255ca';
-
-type DnBoxprops = {
-    children?: any;
-    type?: 'l' | 'r';
+type SleepTrackerDiscProps = {
+    scaleWidth?: number;
+    cutboxStartHeight?: string;
+    bgColor?: string;
+    rotate?: number;
 };
 
-// const R_mid = SVG_RADIUS_CORE; // Радиус средней линии из SVG
-
-// const L_centers = 2 * Math.sqrt(H * (2 * R_mid - H));
-// const W_yellow = L_centers + D;
-
-const DnBox: FC<DnBoxprops> = ({ children, type = 'l' }) => {
-    return (
-        <div
-            className='absolute rounded-full aspect-square flex items-center justify-center bg-slate-300 z-2 opacity-50'
-            style={{
-                width: `${dnBoxSize}px`,
-                height: `${dnBoxSize}px`,
-                left: type === 'l' ? `-${dnBoxSize / 2}px` : 'auto',
-                right: type === 'r' ? `-${dnBoxSize / 2}px` : 'auto',
-                top: `-${dnBoxSize / 2}px`,
-            }}
-        >
-            <div className='w-[1px] h-[1px] bg-red-700'></div>
-            {children}
-        </div>
-    );
-};
-
-export default function SleepTrackerDisc() {
+export const SleepTrackerDisc: FC<SleepTrackerDiscProps> = ({
+    scaleWidth = 40,
+    cutboxStartHeight = '10%',
+    bgColor = '#ffffff',
+    rotate = 150,
+}) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [containerWidth, setContainerWidth] = useState<number>(0);
     const cutboxRef = useRef<HTMLDivElement>(null);
     const [cutboxHeight, setCutboxHeight] = useState<number>(0);
+    const dnBoxSize = scaleWidth + scaleWidth * 0.5;
 
     useLayoutEffect(() => {
         if (containerRef.current) {
@@ -81,8 +61,7 @@ export default function SleepTrackerDisc() {
             <div
                 className='absolute top-0 left-0 w-full h-full rounded-full bg-slate-300 z-0 rotate-180'
                 style={{
-                    backgroundImage:
-                        'conic-gradient(#55a5e2 150deg, transparent 150deg)',
+                    backgroundImage: `conic-gradient(#55a5e2 ${rotate}deg, transparent ${rotate}deg)`,
                 }}
             ></div>
             <div
@@ -126,4 +105,4 @@ export default function SleepTrackerDisc() {
             </div>
         </div>
     );
-}
+};
