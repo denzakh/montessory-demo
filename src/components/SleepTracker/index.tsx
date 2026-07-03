@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SleepTrackerDisc } from './SleepTrackerDisc';
+import { TimePointControls } from './TimePointControls';
 import {
     formatTime,
     getScaleMinuteBounds,
@@ -15,7 +16,10 @@ const scaleEndTime: TimeValue = { hours: 21, minutes: 0 };
 const scaleStartDeg = 27;
 const scaleEndDeg = 332;
 
-const timePointDegList = [140, 270];
+const initialTimePointList: TimeValue[] = [
+    { hours: 12, minutes: 12 },
+    { hours: 18, minutes: 10 },
+];
 
 type ControlSliderProps = {
     label: string;
@@ -121,12 +125,23 @@ export const SleepTracker = () => {
         hours: 12,
         minutes: 0,
     });
+    const [timePointList, setTimePointList] =
+        useState<TimeValue[]>(initialTimePointList);
     const rotate = timeToDeg(
         selectedTime,
         scaleStartTime,
         scaleEndTime,
         scaleStartDeg,
         scaleEndDeg,
+    );
+    const timePointDegList = timePointList.map((timePoint) =>
+        timeToDeg(
+            timePoint,
+            scaleStartTime,
+            scaleEndTime,
+            scaleStartDeg,
+            scaleEndDeg,
+        ),
     );
 
     return (
@@ -164,6 +179,14 @@ export const SleepTracker = () => {
                     scaleStartDeg={scaleStartDeg}
                     scaleEndDeg={scaleEndDeg}
                     onChange={setSelectedTime}
+                />
+                <TimePointControls
+                    value={timePointList}
+                    scaleStartTime={scaleStartTime}
+                    scaleEndTime={scaleEndTime}
+                    scaleStartDeg={scaleStartDeg}
+                    scaleEndDeg={scaleEndDeg}
+                    onChange={setTimePointList}
                 />
             </div>
         </div>
